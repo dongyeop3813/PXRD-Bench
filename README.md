@@ -99,9 +99,8 @@ with fixed seeds.
 
 ## Checkpoint download
 
-> [!NOTE]
-> **TBA.** Pretrained Bragglite and fine-tuned two-phase checkpoints will be
-> released separately. This release contains code only.
+Download the Bragglite single-phase and two-phase checkpoints from
+[Zenodo](https://zenodo.org/records/23878332).
 
 ## Evaluation
 
