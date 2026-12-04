@@ -49,6 +49,32 @@ def load_target_indices_manifest(
     return indices, payload
 
 
+def prediction_split(index_path: Path, index: dict[str, Any]) -> str | None:
+    metadata = index["metadata"]
+    if "source_split" in metadata or metadata.get("dataset_class") not in {
+        "xrdiff_author_rruff", "xrdiff_author_rruff_simulated"
+    }:
+        return metadata.get("split")
+
+    # Older RRUFF caches record the physical CSV split for both partitions.
+    # Their stored row indices survive moves or renames of the original files.
+    from src.eval_util.prediction_cache import iter_prediction_cache
+
+    rows = {row["dataset_index"] for row in iter_prediction_cache(index_path)}
+    split_dir = Path(__file__).resolve().parents[2] / "data/evaluation/splits"
+    for label, filename in (
+        ("val", "rruff_148_validation.json"),
+        ("test", "rruff_148_test.json"),
+    ):
+        indices, manifest = load_target_indices_manifest(
+            split_dir / filename, dataset_size=148, split="test"
+        )
+        validate_rruff_split_manifest(manifest)
+        if rows and rows.issubset(indices):
+            return label
+    raise ValueError("RRUFF prediction rows must belong to one frozen validation or test split")
+
+
 def resolve_dataset_class(explicit: str | None, model_args: dict[str, Any]) -> str:
     """Apply evaluation override -> checkpoint -> legacy default precedence."""
     dataset_class = str(explicit or model_args.get("dataset_class", "mp20_tokens"))

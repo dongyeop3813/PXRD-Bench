@@ -182,6 +182,9 @@ checkpoint and sampler, then repeat with `data.split=test`. Give each dataset,
 split and seed its own output directory.
 
 The RRUFF indices are zero-based row positions in the included `test.csv`.
+Results use `split=val` or `split=test` for the selected rows. In prediction
+metadata, `source_split=test` identifies the shared CSV. To refresh metrics
+from an older RRUFF prediction cache, rerun its command with `run.mode=score`.
 The XRDiff authors supplied the file in this order. Their Zenodo
 `rruff/rruff_pv_data.csv` has the same material IDs and CIFs in the same order.
 Each opXRD ZIP contains the records for one split and has a matching

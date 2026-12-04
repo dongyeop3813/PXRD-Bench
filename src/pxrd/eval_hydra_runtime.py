@@ -48,7 +48,8 @@ def pxrd_namespace(cfg: DictConfig) -> argparse.Namespace:
         dataset_name=str(data["name"]),
         dataset_class=data["dataset_class"],
         data_root=str(data["root"]),
-        split=str(data.get("source_split", data["split"])),
+        split=str(data["split"]),
+        source_split=data.get("source_split"),
         nmax=data["nmax"],
         allow_nmax_extrapolation=bool(data.get("allow_nmax_extrapolation", False)),
         real_pxrd_variant=str(data["real_pxrd_variant"]),
@@ -192,7 +193,16 @@ def run_pxrd_hydra(task: TaskName, cfg: DictConfig) -> dict[str, Any] | None:
         )
         if reused:
             print(f"[eval] reusing complete run: {paths.root}")
-            return json.loads(paths.metrics_json.read_text(encoding="utf-8"))
+            result = json.loads(paths.metrics_json.read_text(encoding="utf-8"))
+            if args.dataset_class in {"xrdiff_author_rruff", "xrdiff_author_rruff_simulated"}:
+                from src.eval_util.dataset import prediction_split
+
+                _, index = load_prediction_index(paths.prediction_index)
+                split = prediction_split(paths.prediction_index, index)
+                if result.get("split") != split:
+                    result["split"] = split
+                    write_json(paths.metrics_json, result)
+            return result
     else:
         manifest = _load_existing_manifest(paths)
         if not paths.prediction_index.exists():

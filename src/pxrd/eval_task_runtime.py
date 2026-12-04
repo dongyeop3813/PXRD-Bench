@@ -34,6 +34,7 @@ from src.eval_util.config_validation import (
 from src.eval_util.dataset import (
     is_frozen_opxrd_archive,
     load_target_indices_manifest,
+    prediction_split,
     validate_rruff_split_manifest,
 )
 from src.pxrd.eval_metrics import (
@@ -514,7 +515,7 @@ def _build_dataset(
     dataset = build_token_dataset(
         dataset_class,
         root=args.data_root,
-        split=args.split,
+        split=getattr(args, "source_split", None) or args.split,
         nmax=int(nmax),
         augment_translate=False,
         with_pxrd=False,
@@ -637,14 +638,20 @@ def _validate_dataset_contract(
 
 def _target_indices(
     args: argparse.Namespace, dataset_size: int, dataset_class: str
-) -> list[int]:
+) -> tuple[list[int], str]:
+    report_split = str(args.split)
     manifest_path = getattr(args, "target_indices_path", None)
     if manifest_path:
         indices, payload = load_target_indices_manifest(
-            manifest_path, dataset_size=dataset_size, split=str(args.split)
+            manifest_path,
+            dataset_size=dataset_size,
+            split=getattr(args, "source_split", None) or args.split,
         )
         if dataset_class in {"xrdiff_author_rruff", "xrdiff_author_rruff_simulated"}:
             validate_rruff_split_manifest(payload)
+            report_split = "val" if payload["logical_split"] == "validation" else "test"
+            if getattr(args, "source_split", None) and args.split != report_split:
+                raise ValueError("RRUFF target manifest does not match the requested logical split")
         if int(args.num_targets) > 0 and int(args.num_targets) != len(indices):
             raise ValueError(
                 "sampling.num_targets must be 0 or equal the target manifest size"
@@ -660,7 +667,7 @@ def _target_indices(
             indices = indices[: args.num_targets]
     start = len(indices) * int(args.shard_index) // int(args.num_shards)
     end = len(indices) * (int(args.shard_index) + 1) // int(args.num_shards)
-    return indices[start:end]
+    return indices[start:end], report_split
 
 
 def _candidate_seed(
@@ -901,7 +908,7 @@ def generate_predictions(task: TaskName, args: argparse.Namespace) -> Path:
         raise ValueError(
             "checkpoint has fixed atom slots; nmax extrapolation is unsupported"
         )
-    indices = _target_indices(args, len(dataset), dataset_class)
+    indices, report_split = _target_indices(args, len(dataset), dataset_class)
     sampler = _sampler_config(args, model_args)
     _validate_dataset_contract(
         dataset,
@@ -967,7 +974,8 @@ def generate_predictions(task: TaskName, args: argparse.Namespace) -> Path:
         "real_pxrd_peak_preprocessing": getattr(
             args, "real_pxrd_peak_preprocessing", "official"
         ),
-        "split": args.split,
+        "split": report_split,
+        "source_split": getattr(args, "source_split", None) or args.split,
         "nmax": nmax,
         "checkpoint_training_nmax": checkpoint_nmax,
         "nmax_extrapolation": nmax > checkpoint_nmax,
@@ -1146,7 +1154,7 @@ def score_predictions(task: TaskName, args: argparse.Namespace) -> dict[str, Any
         "schema_version": SCHEMA_VERSION,
         "task": task,
         "dataset_name": metadata.get("dataset_name"),
-        "split": metadata.get("split"),
+        "split": prediction_split(predictions_path, prediction_index),
         "checkpoint": metadata.get("checkpoint"),
         "checkpoint_sha256": metadata.get("checkpoint_sha256"),
         "checkpoint_step": metadata.get("checkpoint_step"),
