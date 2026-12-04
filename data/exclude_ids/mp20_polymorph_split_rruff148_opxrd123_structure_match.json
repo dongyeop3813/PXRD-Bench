@@ -10,8 +10,7 @@
       "records": 148
     },
     {
-      "dataset": "opXRD_experimental_v1_123subset",
-      "archive": "opXRD_experimental_v1_123subset.zip",
+      "dataset": "opXRD-123",
       "archive_sha256": "291ca46db9eb4079f02995ca19fa8082f4c740309730d96faefb2f0d879b9e63",
       "manifest_sha256": "7d2d638093e6cfbf0a2e709feb445676f13449f175c47f716a63b79f9bd38de7",
       "membership_sha256": "e1f41f102777ed206f2399f6850a4507c73984d4fa5491bdd3ed313fed5064b6",

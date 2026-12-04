@@ -1,0 +1,10 @@
+dataset_name: rruff
+dataset_class: xrdiff_author_rruff
+data_root: data/rruff
+default_eval_split: val
+source_split: test
+nmax: null  # Use the checkpoint's atom limit.
+split_manifests:
+  val: data/evaluation/splits/rruff_148_validation.json
+  test: data/evaluation/splits/rruff_148_test.json
+target_indices_path: ${data.split_manifests.${data.split}}

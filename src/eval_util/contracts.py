@@ -32,11 +32,11 @@ RRUFF_SPLITS = {
 RRUFF_SOURCE_MANIFEST_SHA256 = (
     "0c5135cf7085d31a129506ee72fae3f7520333da360107137569ad9ef4aa9100"
 )
-CANONICAL_OPXRD_SPLITS = {
-    "opXRD_experimental_v2_nmax20_val24": ("val", 20),
-    "opXRD_experimental_v2_nmax20_test56": ("test", 20),
-    "opXRD_experimental_v2_val40": ("val", 52),
-    "opXRD_experimental_v2_test83": ("test", 52),
+OPXRD_ARCHIVE_SHA256 = {
+    ("val", 20): "2b1fd7db6cafe78e4d143796c4189b5e2775a3faca1426b367f70d6eb3daff3b",
+    ("test", 20): "a302bf08eeb9689760449335bc24cf3926702da9d2c92cfff005698cba45300e",
+    ("val", 52): "2a63e018374eb1157a224772ef98936dab6cc732115477af696f4c4f5db235bd",
+    ("test", 52): "b044cdb2213c105ea3d566e59f8e61217fdc1e392cae8e06ef0a4f30d329ea1c",
 }
 
 
@@ -104,20 +104,24 @@ def validate_rruff_split_path(path: str | Path) -> None:
     validate_rruff_split_manifest(payload)
 
 
+def is_frozen_opxrd_archive(payload: dict[str, Any], *, split: str, nmax: int) -> bool:
+    expected = OPXRD_ARCHIVE_SHA256.get((split, nmax))
+    return expected is not None and payload.get("archive_sha256") == expected
+
+
 def validate_opxrd_split_path(path: str | Path, *, split: str, nmax: int) -> None:
     archive = Path(path).expanduser().resolve()
     payload = json.loads(
         archive.with_suffix(".manifest.json").read_text(encoding="utf-8")
     )
-    dataset_id = str(payload.get("dataset_id", ""))
     evaluation = payload.get("evaluation") or {}
     if (
-        CANONICAL_OPXRD_SPLITS.get(dataset_id) != (split, int(nmax))
+        not is_frozen_opxrd_archive(payload, split=split, nmax=int(nmax))
         or payload.get("archive") != archive.name
         or evaluation.get("dataset_class") != "experimental_pxrd"
         or (evaluation.get("split"), evaluation.get("nmax"))
         != (split, int(nmax))
     ):
         raise ValueError(
-            "new opXRD evaluations require a frozen v2 validation/test archive"
+            "opXRD evaluation requires the frozen archive for this split and nmax"
         )

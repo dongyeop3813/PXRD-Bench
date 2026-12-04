@@ -15,8 +15,6 @@ data/sources/
 data/pxrd_bench/
 data/pxrd_bench.building/
 data/mp20/
-data/rruff/
-data/opxrd/
 data/two_phase/
 
 # Local two-phase paths and selected checkpoint hashes.

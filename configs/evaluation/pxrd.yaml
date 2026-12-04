@@ -20,7 +20,7 @@ data:
 sampling:
   backend: edm
   num_targets: 0
-  target_indices_path: null  # optional JSON manifest with exact validation indices
+  target_indices_path: ${oc.select:data.target_indices_path,null}
   num_candidates: 20  # default post-training candidate budget
   seed: 777
   num_steps: null

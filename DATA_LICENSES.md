@@ -4,7 +4,7 @@ This document lists third-party provider terms and credits.
 [DATASET_LICENSE.md](DATASET_LICENSE.md) separately states the license for
 PXRD-Bench contributors' own covered contributions.
 
-PXRD-Bench is distributed as source identifiers and local reconstruction tools.
+The simulated PXRD-Bench corpus is distributed as source identifiers and local reconstruction tools.
 Provider snapshots, structures, PXRD arrays and tensor caches are obtained or
 created locally. This repository does not grant permission to redistribute a
 combined payload. Our contributor license is scoped in
@@ -29,6 +29,20 @@ credits and identify these transformations when sharing material where permitted
 The contributor license does not remove commercial-use rights granted by an
 upstream CC BY licensor. AFLOW source or derived payloads are not mirrored here;
 local installation does not confer a separate redistribution grant.
+
+## Experimental evaluation data
+
+RRUFF-148 uses RRUFF measurements and reference structures curated for Crystalyze
+and supplied by the XRDiff authors. PXRD-Bench preserves the supplied row order
+and defines the 48/100 split. Credit the RRUFF Project (Lafuente et al.),
+Crystalyze (Riesel et al.) and XRDiff (Segal et al.). The XRDiff public archive
+lists CC BY 4.0. [RRUFF Project](https://rruff.info/) · [XRDiff data](https://doi.org/10.5281/zenodo.24571197)
+
+The opXRD ZIPs contain CNRS and HKUST measurements and reference structures
+selected from the Open Experimental Powder X-ray Diffraction Database. PXRD-Bench
+selected the records and assigned the validation and test splits. Retain each
+record's source metadata and credit Hollarek et al. and the original contributors.
+The opXRD release lists CC BY 4.0. [opXRD data](https://doi.org/10.5281/zenodo.15292812) · [opXRD paper](https://doi.org/10.1002/aidi.202500044) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Provider references
 

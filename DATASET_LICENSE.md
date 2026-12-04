@@ -29,7 +29,9 @@ rights actually held by the PXRD-Bench contributors and does not expand those
 rights or erase source obligations. Rights outside copyright and database
 rights, and contractual acquisition conditions, are not resolved by this notice.
 
-The repository distributes source identifiers and reconstruction tools.
+The repository includes measured RRUFF and opXRD evaluation inputs with
+[source credits](DATA_LICENSES.md#experimental-evaluation-data).
+For the simulated training corpus it distributes source identifiers and reconstruction tools.
 Source snapshots, structures, simulated PXRD, tensor shards and caches are
 obtained or created locally under the relevant provider terms. This notice
 does not grant permission to mirror the combined third-party payload.

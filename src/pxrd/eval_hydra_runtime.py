@@ -48,7 +48,7 @@ def pxrd_namespace(cfg: DictConfig) -> argparse.Namespace:
         dataset_name=str(data["name"]),
         dataset_class=data["dataset_class"],
         data_root=str(data["root"]),
-        split=str(data["split"]),
+        split=str(data.get("source_split", data["split"])),
         nmax=data["nmax"],
         allow_nmax_extrapolation=bool(data.get("allow_nmax_extrapolation", False)),
         real_pxrd_variant=str(data["real_pxrd_variant"]),

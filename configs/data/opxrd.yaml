@@ -1,0 +1,5 @@
+dataset_name: opxrd
+dataset_class: experimental_pxrd
+default_eval_split: val
+nmax: 52
+data_root: data/opxrd/nmax${data.nmax}/${data.split}.zip

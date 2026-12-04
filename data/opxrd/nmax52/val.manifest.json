@@ -1,0 +1,72 @@
+{
+  "archive": "val.zip",
+  "archive_sha256": "2a63e018374eb1157a224772ef98936dab6cc732115477af696f4c4f5db235bd",
+  "counts": {
+    "crystal_system": {
+      "cubic": 4,
+      "hexagonal": 1,
+      "monoclinic": 13,
+      "orthorhombic": 7,
+      "tetragonal": 8,
+      "triclinic": 2,
+      "trigonal": 5
+    },
+    "nmax_bin": {
+      "1-20": 24,
+      "21-25": 2,
+      "26-52": 14
+    },
+    "source": {
+      "CNRS": 36,
+      "HKUST": 4
+    },
+    "strict_pair_consistency": {
+      "pass": 24,
+      "review": 16
+    }
+  },
+  "dataset_id": "opXRD_nmax52_val",
+  "evaluation": {
+    "dataset_class": "experimental_pxrd",
+    "nmax": 52,
+    "split": "val",
+    "supported_backend": "edm"
+  },
+  "intended_use": "model selection only",
+  "known_limitations": [
+    "training overlap removal remains model-specific",
+    "equivalent structures and repeated profiles are retained within one split",
+    "the 25-record As2O3 equivalence group is retained wholly in test",
+    "the parent membership retains 54 strict pair-consistency review records before nmax projection"
+  ],
+  "membership_sha256": "94dbeb2e31758657fe7ea93b6cff58f8520f17262b9d6fda76139890437fb2b0",
+  "membership_sha256_contract": "SHA-256 of newline-joined sorted record IDs without .json",
+  "parent": {
+    "archive_sha256": "291ca46db9eb4079f02995ca19fa8082f4c740309730d96faefb2f0d879b9e63",
+    "dataset_id": "opXRD-123",
+    "manifest_sha256": "7d2d638093e6cfbf0a2e709feb445676f13449f175c47f716a63b79f9bd38de7",
+    "records": 123
+  },
+  "projection": "primitive_site_count <= 52",
+  "records": 40,
+  "split_policy": {
+    "assignment_unit": "strict StructureMatcher equivalence group",
+    "matcher": {
+      "angle_tol": 5.0,
+      "ltol": 0.2,
+      "stol": 0.3
+    },
+    "profile_duplicates_cross_split": false,
+    "ratio_basis": "approximately match the RRUFF-148 48-validation/100-test ratio",
+    "seed": 20260904,
+    "selection": "frozen explicit IDs from seeded stratum-balancing search",
+    "strata": [
+      "source",
+      "nmax_bin",
+      "strict_pair_consistency",
+      "crystal_system"
+    ],
+    "test_records": 83,
+    "validation_records": 40
+  }
+}

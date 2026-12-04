@@ -32,7 +32,7 @@ from src.eval_util.config_validation import (
     validate_pxrd_eval_config as validate_args,
 )
 from src.eval_util.dataset import (
-    CANONICAL_OPXRD_SPLITS,
+    is_frozen_opxrd_archive,
     load_target_indices_manifest,
     validate_rruff_split_manifest,
 )
@@ -609,11 +609,14 @@ def _validate_dataset_contract(
     dataset_id = provenance.get("dataset_id", "dataset")
     if (
         str(dataset_id).startswith("opXRD_")
-        and dataset_id not in CANONICAL_OPXRD_SPLITS
+        or evaluation.get("dataset_class") == "experimental_pxrd"
     ):
-        raise ValueError(
-            "new opXRD evaluations require a frozen v2 validation/test archive"
-        )
+        if not is_frozen_opxrd_archive(
+            provenance, split=evaluation.get("split"), nmax=evaluation.get("nmax")
+        ):
+            raise ValueError(
+                "opXRD evaluation requires the frozen archive for this split and nmax"
+            )
     required_nmax = evaluation.get("nmax")
     if (
         required_nmax is not None

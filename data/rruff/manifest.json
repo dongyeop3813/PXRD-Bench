@@ -1,0 +1,14 @@
+{
+  "kind": "xrdiff_author_rruff_148",
+  "release": "author_provided_2026-08-21",
+  "source": "XRDiff author-provided test.csv and test_pv_xrd.pt",
+  "counts": {
+    "test": 148
+  },
+  "files": {
+    "test.csv": "7de92c5ca5099d7c8a3bc33eb225d152ababf5021c9ca4b018ab26c3eb82d8ac",
+    "test_pv_xrd.pt": "ef7b044acf10e34269805de054a4ad7b1d79f9ba81e8d3ffa0556c22af6bc2f4"
+  },
+  "profile_adapter": "take every 10th bin from the author 8500-bin tensor to match the 850-bin training representation, then normalize",
+  "legacy": "data/rruff/xrdiff_legacy_reconstructed_149"
+}

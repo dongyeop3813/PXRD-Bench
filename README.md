@@ -150,8 +150,42 @@ a separate output directory.
 
 Report `match_rate@k` using the strict StructureMatcher tolerances
 `ltol=0.2`, `stol=0.3`, `angle_tol=5°`, without an additional validity gate.
-Set `scoring.match_only=false` for additional diagnostics. For RRUFF/opXRD,
-evaluate validation and test separately with seeds 777–781.
+Set `scoring.match_only=false` for additional diagnostics.
+
+### Measured RRUFF and opXRD patterns
+
+A clone includes the reference structures, measured profiles and frozen splits.
+After installing the environment and downloading a single-phase checkpoint,
+run from the repository root. The simulated training corpus is optional for
+these evaluations.
+
+| Preset | Validation | Test | Input files |
+| --- | ---: | ---: | --- |
+| `data=rruff` | 48 | 100 | [RRUFF](data/rruff/) and [row indices](data/evaluation/splits/) |
+| `data=opxrd data.nmax=20` | 24 | 56 | [opXRD, up to 20 atoms](data/opxrd/nmax20/) |
+| `data=opxrd data.nmax=52` | 40 | 83 | [opXRD, up to 52 atoms](data/opxrd/nmax52/) |
+
+```bash
+.venv/bin/python -m src.pxrd.eval_bragglite \
+  data=rruff data.split=val sampling.seed=777 \
+  checkpoint.path=/path/to/stoichiometry.pt run.output_dir=outputs/rruff/val/777
+
+.venv/bin/python -m src.pxrd.eval_bragglite \
+  data=opxrd data.nmax=52 data.split=val sampling.seed=777 \
+  checkpoint.path=/path/to/stoichiometry.pt run.output_dir=outputs/opxrd/nmax52/val/777
+```
+
+Use `data.nmax=20` for an MP-20 opXRD checkpoint and `52` for a PXRD-Bench
+checkpoint. For element-set checkpoints use `src.pxrd.eval_bragglite_pxrd_element_set_ckpt`
+with the same data options. Run validation with seeds 777–781, fix the
+checkpoint and sampler, then repeat with `data.split=test`. Give each dataset,
+split and seed its own output directory.
+
+The RRUFF indices are zero-based row positions in the included `test.csv`.
+The XRDiff authors supplied the file in this order. Their Zenodo
+`rruff/rruff_pv_data.csv` has the same material IDs and CIFs in the same order.
+Each opXRD ZIP contains the records for one split and has a matching
+SHA-256 in its sibling manifest. [Sources and attribution](DATA_LICENSES.md#experimental-evaluation-data)
 
 ## Two-phase pipeline
 

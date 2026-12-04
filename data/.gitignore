@@ -20,3 +20,22 @@
 !/evaluation/splits/rruff_148_validation.json
 !/evaluation/splits/rruff_148_test.json
 !/evaluation/splits/mp20_polymorph_monitor512.json
+
+# Measured evaluation inputs. Keep generated peak caches and LMDB locks local.
+!/rruff/
+/rruff/*
+!/rruff/.gitattributes
+!/rruff/test.csv
+!/rruff/test_pv_xrd.pt
+!/rruff/manifest.json
+!/rruff/structure_cache/
+/rruff/structure_cache/**/lock.mdb
+!/opxrd/
+/opxrd/*
+!/opxrd/nmax20/
+!/opxrd/nmax52/
+/opxrd/nmax*/*
+!/opxrd/nmax*/val.zip
+!/opxrd/nmax*/val.manifest.json
+!/opxrd/nmax*/test.zip
+!/opxrd/nmax*/test.manifest.json

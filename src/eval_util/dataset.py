@@ -9,7 +9,7 @@ from typing import Any, Iterable
 
 from src.data.factory import DATASET_CLASSES, build_token_dataset
 from src.eval_util.contracts import (
-    CANONICAL_OPXRD_SPLITS as CANONICAL_OPXRD_SPLITS,
+    is_frozen_opxrd_archive as is_frozen_opxrd_archive,
     validate_rruff_split_manifest as validate_rruff_split_manifest,
 )
 
